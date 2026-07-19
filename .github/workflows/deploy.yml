@@ -18,9 +18,6 @@ env:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./my-new-react-app
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
