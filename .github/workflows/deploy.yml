@@ -29,6 +29,7 @@ jobs:
 
       - name: Install & Build React App
         run: |
+          cd my-new-react-app
           npm install
           npm run build
 
@@ -40,7 +41,7 @@ jobs:
 
       - name: Deploy Static Files to S3
         run: |
-          aws s3 sync ./dist s3://${{ env.S3_BUCKET_NAME }} --delete
+          aws s3 sync ./my-new-react-app/dist s3://${{ env.S3_BUCKET_NAME }} --delete
 
       - name: Login to Amazon ECR
         id: login-ecr
@@ -51,8 +52,8 @@ jobs:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
           IMAGE_TAG: ${{ github.sha }}
         run: |
+          cd my-new-react-app
           docker build -t $ECR_REGISTRY/${{ env.ECR_REPOSITORY }}:$IMAGE_TAG .
           docker tag $ECR_REGISTRY/${{ env.ECR_REPOSITORY }}:$IMAGE_TAG $ECR_REGISTRY/${{ env.ECR_REPOSITORY }}:latest
           docker push $ECR_REGISTRY/${{ env.ECR_REPOSITORY }}:$IMAGE_TAG
           docker push $ECR_REGISTRY/${{ env.ECR_REPOSITORY }}:latest
-
